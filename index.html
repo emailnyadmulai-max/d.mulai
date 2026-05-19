@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="d.mulai — Belajar AI untuk Pakbapak. Tips AI praktis setiap hari, tanpa harus jago teknologi.">
+<title>d.mulai — AI untuk Pakbapak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --walnut:      #3D2B1F;
+    --walnut-deep: #261810;
+    --cream:       #F5EDD9;
+    --terra:       #C4622D;
+    --terra-light: #E07A4A;
+    --amber:       #EF9F27;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--walnut-deep);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,98,45,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(61,43,31,0.6) 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(245,237,217,0.015) 3px, rgba(245,237,217,0.015) 4px);
+    pointer-events: none; z-index: 0;
+  }
+  .page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 24px 60px; }
+
+  .header { padding: 52px 0 40px; text-align: center; animation: fadeUp 0.7s ease both; }
+  .avatar-ring {
+    width: 88px; height: 88px; border-radius: 50%;
+    border: 2px solid var(--terra);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-ring::after {
+    content: ''; position: absolute; inset: -7px;
+    border-radius: 50%; border: 1px solid rgba(196,98,45,0.25);
+  }
+  .avatar-inner {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: var(--walnut);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-letters { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; color: var(--cream); letter-spacing: -1px; }
+  .site-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: var(--cream); letter-spacing: -0.5px; line-height: 1; margin-bottom: 6px; }
+  .site-cat { font-size: 12px; font-weight: 600; color: var(--terra); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+  .site-tagline { font-size: 15px; font-weight: 400; color: rgba(245,237,217,0.65); line-height: 1.6; max-width: 280px; margin: 0 auto; }
+  .site-tagline strong { color: var(--amber); font-weight: 600; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 32px 0 24px; animation: fadeUp 0.7s 0.15s ease both; }
+  .divider-line { flex: 1; height: 1px; background: rgba(245,237,217,0.1); }
+  .divider-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--terra); opacity: 0.6; }
+
+  .btn-main {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; background: var(--terra); color: var(--cream);
+    text-decoration: none; border-radius: 14px; padding: 20px 22px;
+    margin-bottom: 12px;
+    transition: transform 0.18s ease, background 0.18s ease;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .btn-main:hover { transform: translateY(-2px); background: var(--terra-light); }
+  .btn-main:active { transform: scale(0.98); }
+
+  .btn-left { display: flex; align-items: center; gap: 14px; }
+  .btn-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(245,237,217,0.15);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .btn-icon svg { width: 22px; height: 22px; }
+  .btn-text-wrap { text-align: left; }
+  .btn-label { font-size: 15px; font-weight: 600; color: var(--cream); line-height: 1.2; }
+  .btn-sub { font-size: 12px; color: rgba(245,237,217,0.65); margin-top: 2px; }
+  .btn-arrow {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(245,237,217,0.15);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .btn-arrow svg { width: 14px; height: 14px; }
+
+  .btn-sec {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; background: rgba(245,237,217,0.05);
+    border: 0.5px solid rgba(245,237,217,0.12);
+    color: var(--cream); text-decoration: none;
+    border-radius: 14px; padding: 16px 20px; margin-bottom: 10px;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-sec:hover { transform: translateY(-2px); background: rgba(245,237,217,0.09); }
+  .btn-sec:active { transform: scale(0.98); }
+  .btn-sec .btn-icon { background: rgba(245,237,217,0.08); }
+  .btn-sec:nth-of-type(1) { animation: fadeUp 0.7s 0.28s ease both; }
+  .btn-sec:nth-of-type(2) { animation: fadeUp 0.7s 0.34s ease both; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 28px 0; animation: fadeUp 0.7s 0.42s ease both; }
+  .stat { background: rgba(245,237,217,0.05); border: 0.5px solid rgba(245,237,217,0.1); border-radius: 12px; padding: 14px 10px; text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800; color: var(--amber); line-height: 1; display: block; }
+  .stat-lbl { font-size: 11px; color: rgba(245,237,217,0.5); margin-top: 4px; display: block; line-height: 1.3; }
+
+  .pillars { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; animation: fadeUp 0.7s 0.48s ease both; }
+  .chip { font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 30px; border: 0.5px solid rgba(245,237,217,0.18); color: rgba(245,237,217,0.65); }
+  .chip.active { background: rgba(196,98,45,0.2); border-color: rgba(196,98,45,0.5); color: var(--terra-light); }
+
+  .quote-card {
+    background: var(--walnut); border: 0.5px solid rgba(196,98,45,0.3);
+    border-radius: 16px; padding: 22px 24px; margin-bottom: 28px;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.7s 0.54s ease both;
+  }
+  .quote-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--terra), var(--amber), transparent);
+  }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 64px; line-height: 0.6; color: var(--terra); opacity: 0.4; display: block; margin-bottom: 12px; }
+  .quote-text { font-family: 'Playfair Display', serif; font-size: 17px; font-style: italic; color: var(--cream); line-height: 1.65; }
+  .quote-source { font-size: 12px; color: var(--amber); margin-top: 12px; font-weight: 500; }
+
+  .footer { text-align: center; padding-top: 20px; border-top: 0.5px solid rgba(245,237,217,0.08); animation: fadeUp 0.7s 0.6s ease both; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: rgba(245,237,217,0.3); margin-bottom: 6px; }
+  .footer-copy { font-size: 11px; color: rgba(245,237,217,0.2); letter-spacing: 0.06em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 360px) { .site-name { font-size: 28px; } .btn-label { font-size: 14px; } .stat-num { font-size: 20px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="avatar-ring">
+      <div class="avatar-inner"><span class="avatar-letters">DM</span></div>
+    </div>
+    <div class="site-name">d.mulai</div>
+    <div class="site-cat">AI untuk Pakbapak</div>
+    <p class="site-tagline">Belajar AI dari nol —<br><strong>tanpa harus jago teknologi.</strong></p>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <a href="https://instagram.com/d.mulai" target="_blank" class="btn-main">
+    <div class="btn-left">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5EDD9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="#F5EDD9" stroke="none"/>
+        </svg>
+      </div>
+      <div class="btn-text-wrap">
+        <div class="btn-label">Ikuti di Instagram</div>
+        <div class="btn-sub">Konten AI baru setiap hari</div>
+      </div>
+    </div>
+    <div class="btn-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F5EDD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </a>
+
+  <a href="https://instagram.com/d.mulai/reels" target="_blank" class="btn-sec">
+    <div class="btn-left">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,237,217,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+      <div class="btn-text-wrap">
+        <div class="btn-label">Tonton Reels Terbaru</div>
+        <div class="btn-sub">Tips AI dalam 60 detik</div>
+      </div>
+    </div>
+    <div class="btn-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,237,217,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </a>
+
+  <a href="https://instagram.com/d.mulai" target="_blank" class="btn-sec">
+    <div class="btn-left">
+      <div class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,237,217,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      <div class="btn-text-wrap">
+        <div class="btn-label">Lihat Semua Konten</div>
+        <div class="btn-sub">29 konten gratis tersedia</div>
+      </div>
+    </div>
+    <div class="btn-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(245,237,217,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </a>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-num">29</span><span class="stat-lbl">Konten Gratis</span></div>
+    <div class="stat"><span class="stat-num">5+</span><span class="stat-lbl">Tools AI Dibahas</span></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-lbl">Syarat Teknis</span></div>
+  </div>
+
+  <div class="pillars">
+    <span class="chip active">Edukasi AI</span>
+    <span class="chip active">Tutorial Praktis</span>
+    <span class="chip">ChatGPT</span>
+    <span class="chip">Produktivitas</span>
+    <span class="chip">Bisnis</span>
+    <span class="chip active">Untuk Pakbapak</span>
+  </div>
+
+  <div class="quote-card">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">AI bukan untuk menggantikan kita. AI adalah alat — di tangan yang mau belajar, hasilnya luar biasa.</p>
+    <p class="quote-source">— d.mulai</p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">d.mulai</div>
+    <div class="footer-copy">Belajar AI bareng pakbapak Indonesia</div>
+  </div>
+
+</div>
+</body>
+</html>
